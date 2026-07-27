@@ -1,0 +1,3 @@
+# Cloudflare Pages / Netlify host-level redirects
+# Root of landing.levvy.com → main Levvy site
+/   https://levvy.com  301

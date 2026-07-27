@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Levvy vs TaxDome — Practice Management Built by a Firm Owner</title>
+<meta name="description" content="The TaxDome alternative for CAS firms that want to run the firm, not configure it. Levvy gives you real-time capacity, embedded AI, and internal firm visibility — with the workflow depth TaxDome users expect, minus the configuration runway." />
+<meta property="og:title" content="Levvy — The TaxDome Alternative for CAS Firms" />
+<meta property="og:description" content="Workflow depth, plus internal firm visibility, embedded AI, and surface-first design. Built by a firm owner who actually lived it." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43/67e7a2cb7974f8a933a50eca_levvy-32.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   Levvy — TaxDome Alternative landing page
+   Color tokens extracted from levvy.com (May 2026)
+   ============================================================ */
+
+:root {
+  --brand-50:  #fffaf4;
+  --brand-100: #fff2e1;
+  --brand-200: #ffe2c1;
+  --brand-300: #fcc893;
+  --brand-400: #fda760;
+  --brand-500: #fc9249;
+  --brand-600: #fb7a03;
+  --brand-700: #c95905;
+  --brand-800: #a0450c;
+  --brand-900: #803b0e;
+  --brand: var(--brand-600);
+
+  --navy-0:   #092154;
+  --navy-20:  #0d1d46;
+  --navy-40:  #0f1839;
+  --navy-60:  #0f142c;
+  --navy-80:  #0d0f20;
+  --navy-100: #070814;
+  --blue:     #083da0;
+
+  --warm-1: #fffefb;
+  --warm-2: #f8f4f0;
+  --warm-3: #e4e0d5;
+  --warm-4: #c5c0b2;
+
+  --cold-light:    #bfcace;
+  --cold-lighter:  #e2e8e9;
+  --cold-lightest: #f7f9fa;
+
+  --success: #047031;
+  --error:   #bb131b;
+
+  --bg:           var(--warm-1);
+  --fg:           var(--warm-2);
+  --text:         var(--navy-60);
+  --text-2:       var(--navy-0);
+  --border:       var(--warm-4);
+  --border-2:     var(--warm-3);
+  --shadow-sm: 0 2px 8px rgba(53, 26, 5, 0.08);
+  --shadow-md: 0 8px 24px rgba(53, 26, 5, 0.10);
+  --radius-sm: 0.5rem;
+  --radius:    0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --container-max: 80rem;
+  --section-pad-y: 6rem;
+  --section-pad-y-sm: 3.5rem;
+
+  --font-body: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fs-eyebrow: 0.875rem;
+  --fs-body:    1.0625rem;
+  --fs-medium:  1.125rem;
+  --fs-large:   1.25rem;
+  --fs-h1: clamp(2.5rem, 5.5vw, 4.25rem);
+  --fs-h2: clamp(2rem, 3.6vw, 3rem);
+  --fs-h3: clamp(1.5rem, 2.2vw, 2rem);
+  --fs-h4: clamp(1.25rem, 1.6vw, 1.5rem);
+  --fs-h5: 1.25rem;
+}
+
+[data-theme="dark"] {
+  --bg:       var(--navy-20);
+  --fg:       var(--navy-40);
+  --text:     var(--cold-lightest);
+  --text-2:   var(--cold-light);
+  --border:   var(--navy-0);
+  --border-2: var(--navy-60);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.03em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+h5 { font-size: var(--fs-h5); }
+p { margin: 0 0 1rem; }
+
+.lede, .text-medium { font-size: var(--fs-medium); color: var(--text-2); }
+.text-large  { font-size: var(--fs-large); }
+.text-balance { text-wrap: balance; }
+.muted { color: var(--text-2); }
+
+.accent {
+  background: linear-gradient(135deg, #ff7448, #ff4848 50%, #6248ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.section {
+  padding: var(--section-pad-y) 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.section--dark {
+  background: var(--navy-20);
+  color: var(--cold-lightest);
+}
+.section--dark h1, .section--dark h2, .section--dark h3,
+.section--dark h4, .section--dark h5, .section--dark h6 { color: var(--cold-lightest); }
+.section--dark .muted, .section--dark .text-medium { color: var(--cold-light); }
+
+.section-head { max-width: 50rem; margin: 0 auto 3rem; text-align: center; }
+.section-head--left { margin-left: 0; text-align: left; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  color: var(--brand-700);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-pill);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.section--dark .eyebrow {
+  color: var(--brand-300);
+  background: rgba(252, 146, 73, 0.08);
+  border-color: rgba(252, 146, 73, 0.25);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 1rem;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  cursor: pointer;
+  text-align: center;
+}
+.btn--primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--warm-1);
+}
+.btn--primary:hover {
+  background: var(--brand-400);
+  border-color: var(--brand-400);
+}
+.btn--secondary {
+  background: transparent;
+  border-color: var(--text);
+  color: var(--text);
+}
+.btn--secondary:hover { background: var(--text); color: var(--warm-1); }
+.section--dark .btn--secondary { border-color: var(--cold-lightest); color: var(--cold-lightest); }
+.section--dark .btn--secondary:hover { background: var(--cold-lightest); color: var(--navy-20); }
+
+.btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn-group--center { justify-content: center; }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--brand);
+  font-weight: 500;
+  transition: gap 180ms ease;
+}
+.link-arrow:hover { gap: 0.8rem; }
+
+/* Nav */
+.nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 1rem 1.5rem 0;
+  background: transparent;
+  pointer-events: none;
+}
+.nav-wrap > * { pointer-events: auto; }
+body { padding-top: 4.5rem; }
+.nav__wordmark {
+  height: 18px;
+  width: auto;
+  color: var(--navy-0);
+  display: block;
+}
+.nav {
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: 0.45rem 0.5rem 0.45rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 254, 251, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--navy-0);
+  flex-shrink: 0;
+}
+.nav__brand img { height: 26px; width: auto; }
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav__item { position: relative; }
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+  font-family: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav__link:hover { background: var(--brand-50); color: var(--brand-700); }
+.nav__link--login { color: var(--text); }
+.nav__link--login:hover { color: var(--brand-700); background: transparent; }
+.nav__caret { width: 0.625rem; height: 0.625rem; transition: transform 180ms ease; flex-shrink: 0; }
+.nav__item--has-dd:hover .nav__caret,
+.nav__item--has-dd.is-open .nav__caret { transform: rotate(180deg); }
+.nav__dd {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 14rem;
+  background: var(--warm-1);
+  border: 1px solid var(--warm-3);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 60;
+}
+.nav__dd--wide { width: 44rem; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 1.5rem; }
+.nav__dd--wide-3 { width: 34rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+.nav__item--has-dd:hover .nav__dd,
+.nav__item--has-dd:focus-within .nav__dd,
+.nav__item--has-dd.is-open .nav__dd {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.nav__dd-col { display: flex; flex-direction: column; gap: 0.35rem; }
+.nav__dd-cat {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--brand-700);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+.nav__dd a {
+  display: block;
+  padding: 0.25rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: color 180ms ease;
+}
+.nav__dd a:hover { color: var(--brand-700); }
+.btn--nav { padding: 0.5rem 1rem; font-size: 0.875rem; }
+.nav__toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav__toggle span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 180ms ease, opacity 180ms ease; }
+.nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+.nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 1100px) {
+  .nav__link { padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+}
+@media (max-width: 992px) {
+  .nav {
+    flex-wrap: wrap;
+    border-radius: var(--radius-lg);
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    margin: 0 auto;
+  }
+  .nav__toggle { display: flex; margin-left: auto; }
+  .nav__menu {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.05rem;
+    padding: 0.75rem 0 0.25rem;
+    display: none;
+  }
+  .nav.is-open .nav__menu { display: flex; }
+  .nav__link { width: 100%; justify-content: space-between; padding: 0.7rem 0.85rem; font-size: 0.9375rem; }
+  .nav__dd {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    padding: 0.25rem 0 0.5rem 1rem;
+    background: transparent;
+    width: auto;
+    min-width: 0;
+    display: none;
+  }
+  .nav__dd--wide, .nav__dd--wide-3 { grid-template-columns: 1fr; gap: 0.5rem; width: auto; }
+  .nav__item--has-dd.is-open .nav__dd { display: block; }
+  .nav__item--has-dd.is-open .nav__dd--wide,
+  .nav__item--has-dd.is-open .nav__dd--wide-3 { display: grid; }
+  .nav__item--cta { margin-top: 0.25rem; }
+  .nav__item--cta .btn { width: 100%; justify-content: center; }
+}
+
+.hero {
+  padding: 5rem 0 4rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--warm-1) 0%, var(--warm-2) 100%);
+}
+.hero__inner { max-width: 56rem; margin: 0 auto; }
+.hero h1 { margin-bottom: 1.25rem; }
+.hero .lede { max-width: 44rem; margin: 0 auto 2rem; }
+.hero__visual {
+  margin-top: 3.5rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--warm-2);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warm-4);
+  font-size: 0.875rem;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--border-2);
+  border-bottom: 1px solid var(--border-2);
+}
+.benefit h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+.benefit p { color: var(--text-2); font-size: 0.9375rem; margin: 0; }
+
+.compare {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-2);
+  background: var(--warm-1);
+  box-shadow: var(--shadow-sm);
+}
+.compare table {
+  width: 100%;
+  min-width: 48rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.compare th, .compare td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--warm-3);
+  vertical-align: top;
+}
+.compare thead th {
+  position: sticky;
+  top: 0;
+  background: var(--warm-2);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--navy-0);
+}
+.compare thead th.col-levvy {
+  background: var(--brand-50);
+  color: var(--brand-700);
+  border-bottom: 2px solid var(--brand);
+}
+.compare tbody td:first-child {
+  font-weight: 500;
+  color: var(--text);
+  width: 38%;
+}
+.compare td.col-levvy {
+  background: var(--brand-50);
+  color: var(--navy-0);
+  border-left: 2px solid var(--brand);
+  border-right: 2px solid var(--brand);
+}
+.compare tr:last-child td { border-bottom: none; }
+.compare tr:last-child td.col-levvy { border-bottom: 2px solid var(--brand); }
+.check { color: var(--success); font-weight: 600; }
+.dash  { color: var(--warm-4); }
+.limited { color: var(--brand-700); font-style: italic; }
+
+.origin__body { max-width: 44rem; margin: 0 auto; font-size: var(--fs-medium); color: var(--cold-light); }
+.origin__body p { margin-bottom: 1.25rem; }
+.origin__quote {
+  max-width: 44rem;
+  margin: 3rem auto 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--navy-0);
+  text-align: center;
+}
+.origin__quote q {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--cold-lightest);
+  margin-bottom: 0.75rem;
+}
+.origin__quote cite { font-style: normal; color: var(--cold-light); font-size: 0.9375rem; }
+
+.spotlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.spotlight {
+  background: var(--warm-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.spotlight:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.spotlight h3 { margin: 0; }
+.spotlight p { color: var(--text-2); margin: 0; }
+.spotlight__visual {
+  aspect-ratio: 4 / 3;
+  background: var(--warm-1);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warm-4);
+  font-size: 0.8125rem;
+  overflow: hidden;
+}
+.spotlight__visual img,
+.hero__visual img,
+.hero__visual video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+.spotlight__proof {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-2);
+  font-size: 0.875rem;
+  color: var(--text-2);
+  font-style: italic;
+}
+.spotlight__proof cite { display: block; font-style: normal; margin-top: 0.25rem; color: var(--brand-700); font-weight: 500; font-size: 0.8125rem; }
+
+.switch__lede { max-width: 44rem; margin: 0 auto 1.5rem; font-size: var(--fs-medium); color: var(--cold-light); }
+.switch__lede p { margin-bottom: 1rem; }
+.switch__lede blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-left: 3px solid var(--brand);
+  color: var(--cold-lightest);
+  font-style: italic;
+  font-size: var(--fs-large);
+}
+.switch__lede strong { color: var(--cold-lightest); font-weight: 600; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.step {
+  background: var(--navy-40);
+  border: 1px solid var(--navy-0);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+.step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--warm-1);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.step h3 { font-size: 1.125rem; margin-bottom: 0.5rem; color: var(--cold-lightest); }
+.step p  { color: var(--cold-light); margin: 0; font-size: 0.9375rem; }
+
+.testimonials { columns: 2; column-gap: 1.5rem; }
+.testimonial {
+  break-inside: avoid;
+  background: var(--warm-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin: 0 0 1.5rem;
+  display: inline-block;
+  width: 100%;
+}
+.testimonial q {
+  display: block;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.testimonial__author { display: flex; flex-direction: column; }
+.testimonial__author strong { font-weight: 600; color: var(--text); }
+.testimonial__author span  { font-size: 0.875rem; color: var(--text-2); }
+
+.faq { max-width: 48rem; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border-2); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.5rem 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  color: var(--brand);
+  line-height: 1;
+}
+.faq-item[open] summary::after { content: "\2013"; }
+.faq-item p {
+  padding: 0 0 1.5rem;
+  color: var(--text-2);
+  margin: 0;
+  max-width: 42rem;
+}
+
+.cta-final {
+  text-align: center;
+  background: linear-gradient(180deg, var(--warm-2) 0%, var(--warm-1) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.cta-final h2 { margin-bottom: 1rem; }
+.cta-final .lede { max-width: 40rem; margin: 0 auto 2.5rem; }
+.cta-final__embed {
+  max-width: 50rem;
+  margin: 0 auto;
+  background: var(--warm-1);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  min-height: 200px;
+  box-shadow: var(--shadow-sm);
+}
+
+.footer {
+  background: var(--navy-20);
+  color: var(--cold-light);
+  padding: 4rem 0 2rem;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--navy-0);
+}
+.footer h4 {
+  color: var(--cold-lightest);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer a:hover { color: var(--brand-300); }
+.footer__brand p { margin: 0.5rem 0; font-size: 0.9375rem; }
+.footer__bottom {
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--cold-light);
+}
+.footer__bottom a:hover { color: var(--brand-300); }
+
+@media (max-width: 992px) {
+  :root { --section-pad-y: 4rem; }
+  .benefits { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .spotlights { grid-template-columns: repeat(1, 1fr); }
+  .steps { grid-template-columns: repeat(1, 1fr); }
+  .testimonials { columns: 1; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+@media (max-width: 640px) {
+  :root { --section-pad-y: 3rem; }
+  body { padding-top: 4rem; }
+  .container { padding: 0 1.25rem; }
+  .nav-wrap { padding: 0.75rem 0.75rem 0; }
+  .hero { padding: 2.5rem 0 2rem; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 2.5rem); }
+  .hero__visual { aspect-ratio: 4 / 3; }
+  .benefits { grid-template-columns: 1fr; gap: 1.25rem; padding: 2rem 0; }
+  .btn-group--center .btn { flex: 1 1 auto; min-width: 9rem; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .compare { font-size: 0.875rem; position: relative; }
+  .compare::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 2rem;
+    background: linear-gradient(to right, transparent, var(--warm-1));
+    pointer-events: none;
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+  .compare th, .compare td { padding: 0.75rem 0.875rem; }
+}
+
+/* Cookie Consent (Finsweet) */
+.cc { font-family: var(--font-body, "Poppins", sans-serif); }
+.cc__banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 90;
+  background: var(--warm-1, #fffefb);
+  border: 1px solid var(--warm-3, #e4e0d5);
+  border-radius: var(--radius-lg, 1.25rem);
+  box-shadow: 0 8px 30px rgba(53, 26, 5, 0.18);
+  display: none;
+}
+.cc__banner-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.cc__text { margin: 0; font-size: 0.875rem; flex: 1 1 22rem; line-height: 1.5; color: var(--text, #0f142c); }
+.cc__text a { color: var(--brand-700, #c95905); text-decoration: underline; }
+.cc__buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.cc__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  text-decoration: none;
+}
+.cc__btn--link { color: var(--text, #0f142c); }
+.cc__btn--link:hover { color: var(--brand-700, #c95905); }
+.cc__btn--primary { background: var(--brand, #fb7a03); border-color: var(--brand, #fb7a03); color: var(--warm-1, #fffefb); }
+.cc__btn--primary:hover { background: var(--brand-400, #fda760); border-color: var(--brand-400, #fda760); }
+.cc__btn--secondary { background: transparent; border-color: var(--text, #0f142c); color: var(--text, #0f142c); }
+.cc__btn--secondary:hover { background: var(--text, #0f142c); color: var(--warm-1, #fffefb); }
+
+.cc__prefs {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.cc__prefs-overlay { position: absolute; inset: 0; background: rgba(13, 31, 70, 0.55); cursor: pointer; }
+.cc__prefs-card {
+  position: relative;
+  background: var(--warm-1, #fffefb);
+  border-radius: var(--radius-lg, 1.25rem);
+  max-width: 32rem;
+  width: 100%;
+  padding: 1.75rem;
+  box-shadow: 0 16px 60px rgba(13, 31, 70, 0.25);
+}
+.cc__prefs-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-2, #092154);
+}
+.cc__prefs-title { margin: 0 0 1rem; font-size: 1.125rem; color: var(--text, #0f142c); }
+.cc__prefs-form { display: flex; flex-direction: column; gap: 0.875rem; }
+.cc__cat { padding: 0.875rem 0; border-top: 1px solid var(--warm-3, #e4e0d5); }
+.cc__cat:first-of-type { border-top: none; padding-top: 0; }
+.cc__cat-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; }
+.cc__cat-row input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--brand, #fb7a03); cursor: pointer; }
+.cc__cat-status { font-size: 0.75rem; color: var(--text-2, #092154); font-weight: 600; }
+.cc__cat p { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--text-2, #092154); }
+.cc__prefs-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; margin-top: 0.5rem; padding-top: 0.875rem; border-top: 1px solid var(--warm-3, #e4e0d5); }
+
+@media (max-width: 640px) {
+  .cc__banner-inner { padding: 1rem 1rem; gap: 0.875rem; }
+  .cc__text { font-size: 0.8125rem; flex: 1 1 100%; }
+  .cc__buttons { width: 100%; }
+  .cc__buttons .cc__btn--primary { flex: 1 1 100%; order: -1; }
+  .cc__prefs-actions { justify-content: stretch; }
+  .cc__prefs-actions .cc__btn--primary { flex: 1 1 100%; }
+}
+</style>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T74JXVHT');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MZCTTMZRG3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MZCTTMZRG3');
+</script>
+
+<!-- HubSpot Tracking (gated by Finsweet Cookie Consent — marketing category) -->
+<script type="fs-consent" id="hs-script-loader" async defer src="//js.hs-scripts.com/39794887.js" fs-consent-categories="marketing" fs-consent-scripttype="text/javascript"></script>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T74JXVHT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<!-- ============================================================
+     Nav
+     ============================================================ -->
+<header class="nav-wrap container">
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__brand" href="https://levvy.com" aria-label="Levvy">
+      <img src="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43/67b68112725b4e46c8fe04ec_Levvvy_256x256_icon.avif" alt="" />
+      <svg class="nav__wordmark" viewBox="0 0 751 217" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M150.972 164.992H0V162.509C5.37709 162.233 9.37544 161.543 11.995 160.577C14.6147 159.612 16.6828 157.956 18.613 155.611C20.2675 153.266 21.3705 150.783 21.7841 148.161C21.922 146.782 22.0599 145.54 22.3356 144.161C22.4735 142.781 22.6113 141.264 22.8871 139.47C23.025 137.677 23.1628 135.47 23.1628 132.849V122.778V42.9034V28.8322C23.1628 23.8659 22.7492 20.0032 22.0599 17.2441C21.3705 14.4851 20.2675 12.0019 18.7509 9.79466C17.0964 7.44946 15.0283 5.93198 12.4087 4.96631C9.78906 4.00064 5.79071 3.31087 0.137874 2.89701V0H94.5816V2.89701C88.9288 3.44882 84.9304 4.13859 82.4487 4.96631C79.967 5.93198 77.8989 7.44946 75.9686 9.79466C74.3141 11.588 73.2111 14.0712 72.7975 17.2441C72.5218 18.6236 72.246 19.8652 72.1081 21.2448C71.9703 22.6243 71.8324 24.1418 71.6945 25.9352C71.5566 27.7285 71.5566 30.0737 71.5566 32.8328V42.9034V134.228C71.5566 140.022 71.8324 144.713 72.246 148.299C72.7975 151.886 73.6248 154.783 75.0035 156.852C76.3822 158.922 78.1746 160.301 80.6563 160.991C83.1381 161.681 86.3092 162.095 90.0318 162.095C96.5118 162.095 102.578 160.991 108.507 158.784C114.298 156.577 120.226 153.128 125.879 148.299C133.462 142.092 140.08 134.918 145.595 126.779C147.801 123.882 149.593 121.123 150.972 118.64C152.489 116.156 153.867 113.673 155.108 110.914C156.487 108.293 157.728 105.396 158.831 102.223C159.934 99.0502 161.313 95.3255 162.829 91.0489H165.311L150.972 164.992Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M291.744 132.989C292.697 131.101 293.715 129.084 294.637 126.779C295.048 125.751 295.496 124.648 295.976 123.468C296.786 121.478 297.683 119.271 298.635 116.846L296.429 115.88C293.947 119.743 291.879 122.502 290.225 124.434C288.57 126.227 286.364 128.158 283.607 129.952C276.3 135.056 267.476 137.677 257.135 137.677C229.836 137.677 216.049 122.226 215.911 91.4628H297.67C296.567 83.3236 294.361 76.0121 291.052 69.3903C287.743 62.7686 283.331 57.1125 278.092 52.5601C272.715 48.0076 266.648 44.4208 259.755 41.9377C252.861 39.4545 245.278 38.213 237.005 38.213C227.63 38.213 218.806 40.0063 210.672 43.4552C202.537 46.904 195.368 51.5944 189.301 57.6643C183.235 63.5963 178.409 70.6319 174.962 78.7711C171.515 86.7724 169.723 95.4634 169.723 104.706C169.723 113.811 171.377 122.226 174.686 129.952C177.858 137.677 182.545 144.437 188.336 150.093C194.265 155.749 201.158 160.301 209.155 163.474C217.152 166.647 225.7 168.303 234.937 168.303C244.726 168.303 253.55 166.509 261.685 162.784C269.82 159.06 276.713 153.68 282.504 146.782C284.296 144.437 285.951 142.229 287.33 140.298C287.561 139.951 287.792 139.608 288.021 139.267C289.163 137.574 290.272 135.928 291.19 134.09C291.371 133.727 291.556 133.361 291.744 132.989ZM253.826 81.116V81.1163H253.688V88.4278H215.635C215.635 72.9771 217.427 61.389 221.012 53.2498C224.597 45.1106 229.836 41.11 236.73 41.11C241.555 41.11 245.416 43.0413 248.035 47.1799C250.655 51.1805 252.31 57.8023 252.999 66.7692C253.177 67.8384 253.24 68.8501 253.3 69.8042C253.332 70.3273 253.364 70.8331 253.413 71.3217C253.483 72.0271 253.517 72.7686 253.553 73.5278C253.586 74.2532 253.621 74.9947 253.688 75.7362C253.826 77.3915 253.826 79.1848 253.826 81.116Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M584.862 46.2142C583.345 46.904 581.966 47.8696 580.726 48.8353C579.485 49.801 578.244 51.0426 577.003 52.4221C575.762 53.8016 574.383 55.4571 572.729 57.5264C569.144 62.0788 565.697 67.0451 562.664 72.2873C559.631 77.5295 556.184 83.8754 552.323 91.4628L513.443 171.889L462.981 69.8042C462.658 69.1953 462.342 68.5996 462.034 68.0174L462.028 68.0051C460.104 64.371 458.458 61.2626 456.915 58.7679C455.122 55.8709 453.468 53.5257 451.538 51.5944C449.745 49.663 447.677 48.2835 445.333 47.1799C442.989 46.0763 440.232 45.1106 437.199 44.1449V41.6618H517.993V44.1449C510.685 45.6624 507.101 49.1112 507.101 54.4914C507.101 56.2848 507.514 58.7679 508.48 61.9408C509.445 65.1138 510.961 68.9764 513.305 73.5289L535.365 119.467L541.294 107.327C544.603 100.43 547.084 93.5321 549.014 86.7724C550.807 80.0127 551.772 73.5289 551.772 67.459C551.772 61.8029 551.083 56.9745 549.842 52.56C549.152 50.7667 548.463 49.2492 547.498 48.0076C546.533 46.766 545.016 45.3865 542.948 43.869V41.3859H590.377V43.869C588.171 44.6967 586.378 45.3865 584.862 46.2142ZM745.347 45.9383C743.831 46.4901 742.452 47.1799 741.211 48.0076C739.832 48.8353 738.591 49.801 737.488 50.9046L733.49 54.9053C729.492 59.4577 725.493 65.1138 721.219 71.7355C717.083 78.3573 713.085 85.2549 709.5 92.4284L665.794 180.029C659.59 192.858 652.834 202.239 645.802 208.171C638.771 214.103 630.774 217 621.812 217C613.264 217 606.232 214.655 600.993 210.102C595.616 205.55 592.996 199.48 592.996 192.03C592.996 185.961 595.064 180.856 599.201 176.856C603.337 172.855 608.576 170.786 614.78 170.786C619.055 170.786 622.639 171.613 625.673 173.407C628.568 175.2 631.739 178.235 635.048 182.65C635.875 183.477 636.565 184.305 636.978 184.995C637.136 185.193 637.283 185.391 637.425 185.582C637.778 186.058 638.102 186.493 638.495 186.788C641.114 189.685 644.01 191.203 647.181 191.203C650.628 191.203 653.799 189.685 656.832 186.926C659.727 184.029 662.898 179.339 666.207 172.717L668.965 167.337L619.744 67.8728C619.306 66.9965 618.897 66.1685 618.512 65.3889L618.512 65.3885C617.442 63.2226 616.557 61.4296 615.746 60.0095C614.78 58.0782 613.815 56.4227 612.988 55.1812C612.235 54.0507 611.482 53.1489 610.833 52.3718C610.769 52.2954 610.706 52.2203 610.644 52.1462C609.955 51.3185 608.99 50.3528 608.025 49.3871C606.232 47.7317 604.302 46.6281 602.51 45.9383C600.579 45.2485 597.822 44.8347 594.237 44.4208V41.5238H675.031V44.4208C668 44.9726 664.415 48.4215 664.415 55.0432C664.415 57.2505 664.829 59.8716 665.656 62.9065C666.483 66.0794 667.862 69.3903 669.654 72.8391L692.679 119.605C696.264 112.57 699.297 106.5 701.641 101.395C703.985 96.4291 705.777 91.8766 707.018 88.014C708.397 84.1513 709.224 80.5645 709.776 77.2536C710.327 73.9428 710.465 70.4939 710.465 66.9072C710.465 60.0095 709.362 54.9053 707.018 51.5944C704.674 48.2835 700.676 45.9383 694.885 44.4208V41.5238H751V44.4208C748.518 44.8347 746.726 45.3865 745.347 45.9383ZM423.825 48.8353C425.066 47.8697 426.444 46.904 427.961 46.2142C429.478 45.3865 431.27 44.6967 433.476 43.869V41.3859H386.047V43.869C388.115 45.3865 389.632 46.766 390.597 48.0076C391.562 49.2492 392.252 50.7667 392.941 52.5601C394.182 56.9745 394.871 61.8029 394.871 67.459C394.871 73.5289 394.044 80.0127 392.114 86.7724C390.184 93.5321 387.702 100.43 384.393 107.327L378.464 119.467L356.404 73.5289C354.061 68.9765 352.544 65.1138 351.579 61.9409C350.614 58.7679 350.2 56.2848 350.2 54.4914C350.2 49.1112 353.785 45.6624 361.092 44.1449V41.6618H280.298V44.1449C283.331 45.1106 286.089 46.0763 288.433 47.1799C290.776 48.2835 292.845 49.663 294.637 51.5944C296.567 53.5257 298.222 55.8709 300.014 58.7679C301.557 61.2625 303.203 64.3709 305.127 68.0049C305.437 68.5911 305.755 69.191 306.08 69.8042L356.542 171.889L395.423 91.4628C399.283 83.8754 402.73 77.5295 405.763 72.2873C408.797 67.0451 412.243 62.0788 415.828 57.5264C417.483 55.4571 418.861 53.8016 420.102 52.4221C421.343 51.0426 422.584 49.801 423.825 48.8353Z"/></svg>
+    </a>
+
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav__menu">
+      <li class="nav__item nav__item--has-dd">
+        <button class="nav__link nav__link--dd" aria-haspopup="true" type="button">
+          Product
+          <svg class="nav__caret" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav__dd nav__dd--wide">
+          <div class="nav__dd-col">
+            <div class="nav__dd-cat">Overview</div>
+            <a href="https://levvy.com/solutions/ai">Levvy AI</a>
+            <a href="https://levvy.com/all-features">All Features</a>
+            <a href="https://levvy.com/feature-comparison">Feature Comparison</a>
+            <a href="https://levvy.com/try-demo">Take a Tour</a>
+          </div>
+          <div class="nav__dd-col">
+            <div class="nav__dd-cat">Features</div>
+            <a href="https://levvy.com/solutions/work-management">Work Management</a>
+            <a href="https://levvy.com/solutions/workflow-automation">Workflow Automation</a>
+            <a href="https://levvy.com/solutions/time-tracking">Time Tracking</a>
+            <a href="https://levvy.com/solutions/capacity-management">Capacity Management</a>
+            <a href="https://levvy.com/solutions/team-collaboration">Team Collaboration</a>
+            <a href="https://levvy.com/solutions/client-management">Client Management</a>
+            <a href="https://levvy.com/solutions/document-storage">Document Storage</a>
+            <a href="https://levvy.com/solutions/reporting-analytics">Reporting &amp; Analytics</a>
+            <a href="https://levvy.com/solutions/invoicing-billing">Invoicing &amp; Billing</a>
+          </div>
+          <div class="nav__dd-col">
+            <div class="nav__dd-cat">Integrations</div>
+            <a href="https://levvy.com/integrations/gmail">Gmail</a>
+            <a href="https://levvy.com/integrations/outlook">Outlook</a>
+            <a href="https://levvy.com/integrations/quickbooks">QuickBooks</a>
+            <a href="https://levvy.com/integrations/slack">Slack</a>
+            <a href="https://levvy.com/integrations/xero">Xero</a>
+            <a href="https://levvy.com/integrations/zapier">Zapier</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="nav__item nav__item--has-dd">
+        <button class="nav__link nav__link--dd" aria-haspopup="true" type="button">
+          Solution
+          <svg class="nav__caret" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav__dd">
+          <div class="nav__dd-col">
+            <a href="https://levvy.com/roles/firm-partners">Firm Partners</a>
+            <a href="https://levvy.com/roles/managers">Managers</a>
+            <a href="https://levvy.com/roles/team-members">Team Members</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="nav__item nav__item--has-dd">
+        <button class="nav__link nav__link--dd" aria-haspopup="true" type="button">
+          Resources
+          <svg class="nav__caret" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav__dd nav__dd--wide-3">
+          <div class="nav__dd-col">
+            <div class="nav__dd-cat">Tools</div>
+            <a href="https://levvy.com/tools?category_equal=Workflows">Workflows</a>
+            <a href="https://levvy.com/tools?category_equal=Capacity+Planning">Capacity Planning</a>
+            <a href="https://levvy.com/tools?category_equal=Pricing">Pricing</a>
+          </div>
+          <div class="nav__dd-col">
+            <div class="nav__dd-cat">Content</div>
+            <a href="https://levvy.com/blogs">Blogs</a>
+            <a href="https://levvy.com/newsletter">Newsletter</a>
+          </div>
+          <div class="nav__dd-col">
+            <div class="nav__dd-cat">Why Levvy</div>
+            <a href="https://levvy.com/case-studies">Case Studies</a>
+            <a href="https://levvy.com/feature-comparison">Compare</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="nav__item">
+        <a class="nav__link" href="https://levvy.com/pricing">Pricing</a>
+      </li>
+
+      <li class="nav__item">
+        <a class="nav__link nav__link--login" href="https://app.levvy.com/login" target="_blank" rel="noopener">Log In</a>
+      </li>
+      <li class="nav__item nav__item--cta">
+        <a class="btn btn--secondary btn--nav" href="https://meetings.hubspot.com/ryan3115/levvy-website-demo" target="_blank" rel="noopener">Book a Demo</a>
+      </li>
+      <li class="nav__item nav__item--cta">
+        <a class="btn btn--primary btn--nav" href="https://app.levvy.com/signup?price_id=price_1PXlgZJ7pxvODI5piybOnF69" target="_blank" rel="noopener">Start 14-Day Trial</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ==========================================================
+       1. Hero
+       ========================================================== -->
+  <section class="section hero">
+    <div class="container hero__inner">
+      <span class="eyebrow">TaxDome Alternative</span>
+      <h1 class="text-balance">
+        The TaxDome alternative for CAS firms that want to
+        <span class="accent">run the firm</span> — not configure it.
+      </h1>
+      <p class="lede">
+        Levvy gives accounting and CAS firms one place to see capacity,
+        run workflows, and grow profitably — without the configuration
+        runway, the admin overhead, or the full-time admin role TaxDome
+        firms quietly maintain to keep it all working.
+      </p>
+      <div class="btn-group btn-group--center">
+        <a class="btn btn--primary" href="https://meetings.hubspot.com/ryan3115/levvy-website-demo" target="_blank" rel="noopener">Book Demo</a>
+        <a class="btn btn--secondary" href="#comparison">See the comparison</a>
+      </div>
+
+      <div class="hero__visual">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          poster="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43/686483eb7add55bcb95f0f90_Workspace%20Motion%20Graphic%20Draft%2011_1-poster-00001.jpg"
+          aria-label="Levvy workspace — your whole firm in one view"
+        >
+          <source src="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43%2F686483eb7add55bcb95f0f90_Workspace%20Motion%20Graphic%20Draft%2011_1-transcode.webm" type="video/webm" />
+          <source src="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43%2F686483eb7add55bcb95f0f90_Workspace%20Motion%20Graphic%20Draft%2011_1-transcode.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       2. Benefits bar
+       ========================================================== -->
+  <section class="section" style="padding-top:0; padding-bottom:0;">
+    <div class="container">
+      <div class="benefits">
+        <div class="benefit">
+          <h3>See your whole firm</h3>
+          <p>A real-time snapshot of capacity, deadlines, and profitability — no drilling down, no spreadsheet exports.</p>
+        </div>
+        <div class="benefit">
+          <h3>AI that's built in, not bolted on</h3>
+          <p>Smart Assist builds workflows from a sentence. Explore searches client info in plain English. Insights surfaces capacity and profitability decisions — all embedded where you work.</p>
+        </div>
+        <div class="benefit">
+          <h3>Less config, more firm</h3>
+          <p>TaxDome takes setup. A lot of it. Levvy is up and running in days — no full-time admin role required to keep the configuration alive.</p>
+        </div>
+        <div class="benefit">
+          <h3>Built by a firm owner</h3>
+          <p>Jeanne Hardy ran a CAS firm for 20 years through 40% growth before building Levvy. Every workflow assumes you're running a practice, not a generic project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       3. Comparison table
+       ========================================================== -->
+  <section id="comparison" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Side by side</span>
+        <h2 class="text-balance">Levvy vs. TaxDome at a glance</h2>
+        <p class="lede">Here's how Levvy and TaxDome compare across the features that matter most for accounting and CAS firms.</p>
+      </div>
+
+      <div class="compare">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="col-levvy">Levvy</th>
+              <th>TaxDome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Workflow automation with accounting templates</td>
+              <td class="col-levvy"><span class="check">✓</span> Full library + custom builder + dependencies</td>
+              <td><span class="check">✓</span> Templates + custom builder, configuration-heavy</td>
+            </tr>
+            <tr>
+              <td>Capacity management (cost per hour by employee + client)</td>
+              <td class="col-levvy"><span class="check">✓</span> Real-time, surface-first</td>
+              <td><span class="limited">Limited</span> — workload view, not cost-per-hour</td>
+            </tr>
+            <tr>
+              <td>Embedded AI (Smart Assist, Explore, Insights)</td>
+              <td class="col-levvy"><span class="check">✓</span> Built into the platform at no extra cost</td>
+              <td><span class="limited">Limited</span></td>
+            </tr>
+            <tr>
+              <td>Client portal with secure messaging</td>
+              <td class="col-levvy"><span class="check">✓</span> Built-in</td>
+              <td><span class="check">✓</span> Native</td>
+            </tr>
+            <tr>
+              <td>E-signature, organizers, KBA verification</td>
+              <td class="col-levvy">Available via integrations</td>
+              <td><span class="check">✓</span> Native</td>
+            </tr>
+            <tr>
+              <td>Profitability tracking by client and engagement</td>
+              <td class="col-levvy"><span class="check">✓</span> Real-time, surface-first</td>
+              <td><span class="check">✓</span> Available — drilling required</td>
+            </tr>
+            <tr>
+              <td>Time tracking tied to tasks &amp; billing</td>
+              <td class="col-levvy"><span class="check">✓</span> Automated</td>
+              <td><span class="check">✓</span> Available</td>
+            </tr>
+            <tr>
+              <td>Native invoicing &amp; payments</td>
+              <td class="col-levvy"><span class="check">✓</span> Built-in, ACH via QuickBooks integration</td>
+              <td><span class="check">✓</span> Native invoicing + ACH</td>
+            </tr>
+            <tr>
+              <td>Integrations: Gmail, Outlook, QuickBooks, Slack, Xero, Zapier</td>
+              <td class="col-levvy"><span class="check">✓</span> All six</td>
+              <td><span class="check">✓</span> All six</td>
+            </tr>
+            <tr>
+              <td>Time to deploy</td>
+              <td class="col-levvy"><span class="check">✓</span> Days — personalized onboarding</td>
+              <td><span class="limited">Weeks</span> — significant configuration runway</td>
+            </tr>
+            <tr>
+              <td>Built specifically for year-round CAS workflows</td>
+              <td class="col-levvy"><span class="check">✓</span> Purpose-built for CAS</td>
+              <td><span class="check">✓</span> Built for accounting, tax-season DNA</td>
+            </tr>
+            <tr>
+              <td>Built by a firm owner</td>
+              <td class="col-levvy"><span class="check">✓</span> Jeanne Hardy, 20 years running Creative Business</td>
+              <td><span class="dash">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:1.25rem; font-size:0.875rem;">
+        Comparison reflects publicly available product information as of May 2026. See taxdome.com for TaxDome's latest feature set.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       4. Origin story (dark)
+       ========================================================== -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Levvy is different</span>
+        <h2 class="text-balance">Built by a firm owner. Not by software engineers guessing at accounting workflows.</h2>
+      </div>
+
+      <div class="origin__body">
+        <p>
+          Jeanne Hardy ran Creative Business — a CAS and accounting firm —
+          for 20 years. During 40% year-over-year growth, the firm kept
+          falling apart at the edges. No visibility. Disjointed tools.
+          No way to see the whole firm at once.
+        </p>
+        <p>
+          She tried every tool on the market. None of them solved the actual
+          problem. So she partnered with software developers to build what
+          she actually needed.
+        </p>
+        <p>
+          The first time her team used Levvy, one of them said:
+          <em>"My whole brain is on the page."</em>
+        </p>
+        <p>
+          That's the difference. Levvy doesn't make you drill down.
+          It surfaces what you need to know, where you are, right now.
+        </p>
+      </div>
+
+      <figure class="origin__quote">
+        <q>Why do we always have to drill down?</q>
+        <cite>— Jeanne Hardy, Founder of Levvy</cite>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       5. Feature spotlights
+       ========================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Where Levvy goes further</span>
+        <h2 class="text-balance">Three things firms tell us made the difference after they switched</h2>
+      </div>
+
+      <div class="spotlights">
+        <article class="spotlight">
+          <div class="spotlight__visual">
+            <img src="https://cdn.prod.website-files.com/67e1be0d6b7ccdd7686af8ed/685f95ece32a3300b7fdf06b_Capacity%20Management.webp" alt="Levvy capacity management view" loading="lazy" />
+          </div>
+          <h3>See who's underwater before it's a crisis</h3>
+          <p>
+            Real-time capacity tracking by employee and client. Cost per
+            hour at a glance. Stop guessing at hiring, stop overcommitting
+            your team, and stop spotting capacity problems weeks after
+            they've already cost you.
+          </p>
+          <div class="spotlight__proof">
+            "My capacity has been freed up, I think 50% or more."
+            <cite>Saruul Altantuya — ArtSmart</cite>
+          </div>
+        </article>
+
+        <article class="spotlight">
+          <div class="spotlight__visual">
+            <img src="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43/686071d851e34a9484372ddc_AI%20smart%20assist2%20.webp" alt="Levvy AI Smart Assist" loading="lazy" />
+          </div>
+          <h3>AI that actually does the work</h3>
+          <p>
+            Smart Assist builds client profiles and workflows from a sentence.
+            Explore finds anything in plain English. Insights tells you where
+            to allocate resources and where you're losing money. Embedded —
+            not a separate add-on.
+          </p>
+          <div class="spotlight__proof">
+            "The turnaround time, from an idea of a new process to that
+            ending up on the assignee's workspace, it's instantaneous."
+            <cite>Saruul Altantuya — ArtSmart</cite>
+          </div>
+        </article>
+
+        <article class="spotlight">
+          <div class="spotlight__visual">
+            <img src="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43/6870562345f9d3890ee38cc6_Profitability%20Report%201.webp" alt="Levvy profitability report" loading="lazy" />
+          </div>
+          <h3>Make the big calls with data, not gut feel</h3>
+          <p>
+            Cost per hour by employee. Cost per hour by client. Profitability
+            by engagement. Reports that actually inform pricing and hiring —
+            not just dashboards that look pretty.
+          </p>
+          <div class="spotlight__proof">
+            "By switching to Levvy, we're saving money to the firm, bottom
+            line, every month in multiple ways."
+            <cite>Samantha Hallburn — PBS Accounting &amp; Tax Solutions</cite>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       6. Switch story (dark)
+       ========================================================== -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What switching looks like</span>
+        <h2 class="text-balance">From scattered tools to one source of truth</h2>
+      </div>
+
+      <div class="switch__lede">
+        <p>
+          Firms looking at the TaxDome alternative usually arrive at one
+          of two places. Either they're tired of how much of the firm
+          runs through their TaxDome admin role. Or they grew past
+          tax-season DNA into a full CAS practice and need a tool that
+          runs internal firm operations as well as it runs client intake.
+        </p>
+        <p>
+          Levvy gives you the same workflow surface area without the
+          configuration runway — and adds the internal firm visibility
+          that's harder to find in tools built tax-first.
+          <strong>Real capacity. Real profitability. Embedded AI.
+          Surface-first dashboards.</strong>
+        </p>
+        <p>
+          You don't have to start over. You just stop running the firm
+          by drilling down.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <h3>Personalized onboarding</h3>
+          <p>A real human walks your team through Levvy. Workflows imported, clients loaded, integrations connected.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <h3>Live team training</h3>
+          <p>Whole-team training so adoption sticks. Included on the Whole Firm plan.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <h3>Migration support</h3>
+          <p>Move client lists, workflow templates, and historical data from TaxDome. We handle the heavy lifting — and we'll talk you through whether a staged or full migration fits your firm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       7. Testimonial wall
+       ========================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">From firms running on Levvy</span>
+        <h2 class="text-balance">How Levvy is <span class="accent">changing the game</span></h2>
+      </div>
+
+      <div class="testimonials">
+        <article class="testimonial">
+          <q>The aha for me was the capacity &amp; budgeting tracking — being able to see cost per hour by employee, cost per hour by customer, see at a glance who was at capacity.</q>
+          <div class="testimonial__author"><strong>Samantha Hallburn</strong><span>PBS Accounting &amp; Tax Solutions</span></div>
+        </article>
+        <article class="testimonial">
+          <q>This is the chaos reducer. We're not just throwing more people at problems — we're setting up the system that lets us grow well.</q>
+          <div class="testimonial__author"><strong>Charmaine Baird</strong><span>RKE LLP</span></div>
+        </article>
+        <article class="testimonial">
+          <q>My capacity has been freed up, I think 50% or more.</q>
+          <div class="testimonial__author"><strong>Saruul Altantuya</strong><span>ArtSmart</span></div>
+        </article>
+        <article class="testimonial">
+          <q>Levvy isn't just project management. It's people management. That's the difference.</q>
+          <div class="testimonial__author"><strong>Stella Collin</strong><span>RKE LLP</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       8. FAQ
+       ========================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Before you switch</span>
+        <h2 class="text-balance">Questions firms ask before moving from TaxDome</h2>
+      </div>
+
+      <div class="faq">
+        <details class="faq-item">
+          <summary>How does migration from TaxDome work?</summary>
+          <p>Personalized onboarding (included on Whole Firm and Enterprise plans) covers data import, workflow setup, and integrations. We move client lists, workflow templates, and historical data over for you. Most firms are fully operational in under two weeks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What about the client portal?</summary>
+          <p>If the client portal is the main reason you're on TaxDome, raise it in the demo. Levvy has client management with custom workflows and profiles, and most Levvy firms handle client interactions through email, document share, and the integrations they already use. We'll walk you through how that maps to your current TaxDome workflows.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will my team actually adopt it?</summary>
+          <p>Levvy's surface-first design means no drilling down — and no full-time admin role keeping the configuration alive. Your team sees their task queue, due dates, capacity, and what's blocking them on day one. Live team training is included on the Whole Firm plan.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does Levvy AI compare to TaxDome's AI?</summary>
+          <p>Levvy AI is embedded across the platform at no extra cost: Smart Assist builds workflows by conversation, Explore lets you search in natural language, and Insights surfaces resource and profitability decisions where you already work. TaxDome's AI features are more limited and more recent.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Levvy integrate with QuickBooks and Xero?</summary>
+          <p>Yes — both, natively. Plus Gmail, Outlook, Slack, and Zapier. Native invoicing is built in, with ACH via QuickBooks integration.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does Levvy take to set up vs TaxDome?</summary>
+          <p>Most firms are running Levvy in days, not weeks. There's no full-time admin role required to maintain it, and no Certified Partner needed to deploy it. Personalized onboarding is included on Whole Firm and Enterprise plans.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What about contracts? Can I switch back?</summary>
+          <p>Annual and monthly billing are both available. We don't lock you in — your data is yours.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       9. Final CTA
+       ========================================================== -->
+  <section class="section cta-final">
+    <div class="container">
+      <h2 class="text-balance">All of that. <span class="accent">One simple solution.</span></h2>
+      <p class="lede">
+        Ready to see what your firm looks like when everything's in one place?
+        Book a 30-minute demo with the Levvy team.
+      </p>
+      <div class="btn-group btn-group--center" style="margin-bottom: 2.5rem;">
+        <a class="btn btn--primary" href="https://meetings.hubspot.com/ryan3115/levvy-website-demo" target="_blank" rel="noopener">Book Demo</a>
+        <a class="btn btn--secondary" href="https://levvy.com/try-demo" target="_blank" rel="noopener">Take a Tour</a>
+      </div>
+
+      <!-- HubSpot Meetings inline embed (loads the same widget as levvy.com) -->
+      <div class="cta-final__embed">
+        <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/ryan3115/levvy-website-demo?embed=true"></div>
+        <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__brand" href="https://levvy.com" style="color:var(--cold-lightest);">
+          <img src="https://cdn.prod.website-files.com/67b67462d9b3c5344aa6ae43/67b68112725b4e46c8fe04ec_Levvvy_256x256_icon.avif" alt="Levvy" />
+          <span>Levvy</span>
+        </a>
+        <p>Practice management software for accounting and CAS firms. Built by a firm owner, for firm owners.</p>
+        <p><a href="mailto:hello@levvy.com">hello@levvy.com</a></p>
+        <p><a href="https://www.linkedin.com/company/levvy/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://levvy.com/solutions/ai">Levvy AI</a></li>
+          <li><a href="https://levvy.com/all-features">All features</a></li>
+          <li><a href="https://levvy.com/feature-comparison">Compare</a></li>
+          <li><a href="https://levvy.com/try-demo">Take a Tour</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="https://levvy.com/roles/firm-partners">Firm Partners</a></li>
+          <li><a href="https://levvy.com/roles/managers">Managers</a></li>
+          <li><a href="https://levvy.com/roles/team-members">Team Members</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://levvy.com/pricing">Pricing</a></li>
+          <li><a href="https://levvy.com/blogs">Blog</a></li>
+          <li><a href="https://levvy.com/case-studies">Case studies</a></li>
+          <li><a href="https://help.levvy.com/en/" target="_blank" rel="noopener">Help center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div>© 2026 Levvy. All rights reserved.</div>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="https://levvy.com/privacy-policy">Privacy</a>
+        <a href="https://levvy.com/terms-and-conditions">Terms</a>
+        <a fs-consent-element="open-preferences" href="#">Cookie settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const NAV_OFFSET = 96;
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href").slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;
+      window.scrollTo({ top, behavior: "smooth" });
+      history.replaceState(null, "", "#" + id);
+    });
+  });
+
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (!item.open) return;
+      faqItems.forEach((other) => { if (other !== item) other.open = false; });
+    });
+  });
+
+  document.querySelectorAll('a[href*="meetings.hubspot.com"]').forEach((cta) => {
+    cta.addEventListener("click", () => {
+      if (typeof window.dataLayer !== "undefined") {
+        window.dataLayer.push({
+          event: "demo_cta_click",
+          page: "financial-cents-alternative",
+          cta_label: cta.textContent.trim(),
+        });
+      }
+    });
+  });
+  // Mobile nav toggle
+  const nav = document.querySelector(".nav");
+  const navToggle = document.querySelector(".nav__toggle");
+  if (nav && navToggle) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (!isOpen) {
+        document.querySelectorAll(".nav__item--has-dd.is-open").forEach(i => i.classList.remove("is-open"));
+      }
+    });
+  }
+
+  // Dropdown toggle on mobile (click); desktop uses hover
+  document.querySelectorAll(".nav__item--has-dd > .nav__link--dd").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      if (window.innerWidth > 992) return;
+      e.preventDefault();
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains("is-open");
+      document.querySelectorAll(".nav__item--has-dd.is-open").forEach(i => i.classList.remove("is-open"));
+      if (!wasOpen) item.classList.add("is-open");
+    });
+  });
+
+  // Close mobile menu when a real link is clicked
+  document.querySelectorAll(".nav__menu a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav?.classList.remove("is-open");
+      navToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
